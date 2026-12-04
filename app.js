@@ -123,7 +123,7 @@ function renderSpotlight(reviews) {
     setInterval(() => {
       index = (index + 1) % fiveStarReviews.length;
       showReview(fiveStarReviews[index], true);
-    }, 6000);
+    }, 10000);
   }
 }
 

@@ -1,82 +1,288 @@
-body {
-  font-family: Arial, sans-serif;
-  background: linear-gradient(to bottom, #ffeecc, #ffcc99);
-  color: #333;
+:root {
+  --bg-cream: #faf6f0;
+  --surface: #ffffff;
+  --espresso: #2c1e16;
+  --espresso-light: #4a3528;
+  --gold: #d97706;
+  --gold-bright: #f59e0b;
+  --text-main: #1f2937;
+  --text-muted: #6b7280;
+  --border: #e7dfd5;
+}
+
+* {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-header {
-  background-color: #333;
-  color: white;
-  padding: 20px 20px;
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-cream);
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header */
+.hero {
+  background: linear-gradient(135deg, var(--espresso) 0%, var(--espresso-light) 100%);
+  color: #fff;
+  padding: 56px 0 68px;
   text-align: center;
 }
 
-header h1 {
-  margin: 0;
+.badge {
+  display: inline-block;
+  background: rgba(245, 158, 11, 0.2);
+  color: #fcd34d;
+  border: 1px solid rgba(252, 211, 77, 0.35);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 14px;
 }
 
-header p {
-  margin-top: 10px;
-  font-size: 1.2rem;
+.hero h1 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
 }
 
-.cafe-info {
-  padding: 20px;
-  background-color: #fff;
-  margin: 20px;
-  border-radius: 8px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+.hero p {
+  max-width: 600px;
+  margin: 0 auto;
+  color: #e5ddd5;
+  font-size: 1.05rem;
 }
 
-.reviews {
-  padding: 20px;
+/* About & Stats Card */
+.about-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 32px;
+  margin-top: -32px;
+  box-shadow: 0 10px 25px -5px rgba(44, 30, 22, 0.08);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.about-text {
+  flex: 1 1 420px;
+}
+
+.about-text h2 {
+  font-family: 'Fraunces', Georgia, serif;
+  color: var(--espresso);
+  font-size: 1.4rem;
+  margin-bottom: 6px;
+}
+
+.about-text p {
+  color: var(--text-muted);
+  font-size: 0.96rem;
+}
+
+.stats-box {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background: var(--bg-cream);
+  padding: 16px 24px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat-value {
+  display: block;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--espresso);
+  line-height: 1.1;
+}
+
+.stat-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.stat-divider {
+  width: 1px;
+  height: 36px;
+  background: var(--border);
+}
+
+/* Controls & Filters */
+.reviews-section {
+  padding: 44px 0 64px;
+}
+
+.controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.controls-bar h2 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.65rem;
+  color: var(--espresso);
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--espresso);
+}
+
+.filter-btn.active {
+  background: var(--espresso);
+  color: #fff;
+  border-color: var(--espresso);
+}
+
+/* Reviews Grid */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 20px;
 }
 
 .review-card {
-  background-color: white;
-  border-radius: 8px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  margin: 10px;
-  padding: 20px;
-  width: 300px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(44, 30, 22, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.review-card h3 {
-  margin: 0;
+.review-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px -8px rgba(44, 30, 22, 0.12);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--espresso);
+  color: #fcd34d;
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.reviewer-meta h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--espresso);
+  line-height: 1.2;
 }
 
 .star-rating {
   display: flex;
-}
-
-
-.star {
-  background: linear-gradient(45deg, gold, orange);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-/*
-.star {
-  width: 30px;
-  height: 30px;
-  background-color: white;
-  margin-right: 5px; 
-*/
-  background: linear-gradient(45deg, gold, orange);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  gap: 2px;
+  margin-top: 3px;
+  font-size: 1rem;
 }
 
 .star.filled {
-  background-color: gold;
+  color: var(--gold-bright);
+}
+
+.star.empty {
+  color: #d1d5db;
 }
 
 .review-text {
-  margin-top: 10px;
+  color: var(--text-main);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  white-space: pre-line;
 }
 
-section {
-  margin: 20px;
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 48px 20px;
+  background: var(--surface);
+  border-radius: 14px;
+  border: 1px dashed var(--border);
+  color: var(--text-muted);
+}
+
+/* Skeleton loader */
+.skeleton {
+  height: 160px;
+  background: linear-gradient(90deg, #f3ece2 25%, #faf6f0 50%, #f3ece2 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+footer {
+  text-align: center;
+  padding: 24px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border);
 }

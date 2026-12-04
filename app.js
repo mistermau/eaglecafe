@@ -121,7 +121,7 @@ function displayReviews(reviews) {
   container.innerHTML = '';
 
   if (reviews.length === 0) {
-    container.innerHTML = `<div class="empty-state">No reviews match your filter.</div>`;
+    container.innerHTML = `<div class="empty-state">No reviews match your filter, because this is a 5 star cafe!.</div>`;
     return;
   }
 

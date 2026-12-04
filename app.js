@@ -1,9 +1,11 @@
 const SHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTGgo9-YNIHJ_Wf9RXMtRBMu3cvBSo4mo1kW42kh5fjDz5TsGTaMviOAh9YdSA0pMjnLyeCNav1e6yk/pub?output=csv';
 
 let allReviews = [];
+let activeRatingFilter = 'all';
+let searchQuery = '';
 
 window.addEventListener('DOMContentLoaded', () => {
-  setupFilters();
+  setupControls();
   loadReviews();
 });
 
@@ -11,22 +13,21 @@ async function loadReviews() {
   try {
     const response = await fetch(SHEET_URL);
     const csvText = await response.text();
-    // Reverse so newest Google Form submissions appear first
     allReviews = parseCSV(csvText)
       .filter(r => r['Review Text'] || r['Rating'])
       .reverse();
 
     updateStats(allReviews);
-    displayReviews(allReviews);
+    renderSpotlight(allReviews);
+    applyFilters();
   } catch (error) {
     console.error('Error fetching sheet:', error);
     document.getElementById('reviews-container').innerHTML = `
-      <div class="empty-state">Unable to load reviews right now. Please try refreshing the page.</div>
+      <div class="empty-state">Unable to load reviews right now. Please refresh the page.</div>
     `;
   }
 }
 
-// RFC-compliant CSV parser that safely handles commas and quotes inside review text
 function parseCSV(text) {
   const rows = [];
   let row = [];
@@ -84,41 +85,76 @@ function updateStats(reviews) {
   }
 }
 
+function renderSpotlight(reviews) {
+  const featured = reviews.find(r => parseInt(r['Rating'], 10) === 5 && (r['Review Text'] || '').length > 20);
+  if (!featured) return;
+
+  const name = featured['Name']?.trim() || 'Cafe Guest';
+  document.getElementById('spotlight-quote').textContent = `“${featured['Review Text'].trim()}”`;
+  document.getElementById('spotlight-name').textContent = name;
+  document.getElementById('spotlight-avatar').textContent = getInitials(name);
+  document.getElementById('spotlight-section').classList.remove('hidden');
+}
+
+function applyFilters() {
+  const filtered = allReviews.filter(review => {
+    const rating = parseInt(review['Rating'], 10) || 0;
+    const name = (review['Name'] || '').toLowerCase();
+    const text = (review['Review Text'] || '').toLowerCase();
+
+    const matchesRating =
+      activeRatingFilter === 'all' ||
+      (activeRatingFilter === '3' && rating <= 3) ||
+      rating === parseInt(activeRatingFilter, 10);
+
+    const matchesSearch =
+      !searchQuery || name.includes(searchQuery) || text.includes(searchQuery);
+
+    return matchesRating && matchesSearch;
+  });
+
+  displayReviews(filtered);
+}
+
 function displayReviews(reviews) {
   const container = document.getElementById('reviews-container');
   container.innerHTML = '';
 
   if (reviews.length === 0) {
-    container.innerHTML = `<div class="empty-state">No reviews match this filter yet.</div>`;
+    container.innerHTML = `<div class="empty-state">No reviews match your filter.</div>`;
     return;
   }
 
   reviews.forEach(review => {
     const rating = Math.min(5, Math.max(0, parseInt(review['Rating'], 10) || 0));
     const name = review['Name']?.trim() || 'Cafe Guest';
-    const text = review['Review Text']?.trim() || 'No written comment provided.';
-    const initials = getInitials(name);
+    const text = review['Review Text']?.trim() || 'Great visit!';
 
     const card = document.createElement('article');
     card.className = 'review-card';
 
-    // Build header safely with DOM methods to prevent XSS
-    const header = document.createElement('div');
-    header.className = 'card-header';
+    const body = document.createElement('p');
+    body.className = 'review-text';
+    body.textContent = text;
+
+    const footer = document.createElement('div');
+    footer.className = 'card-footer';
+
+    const info = document.createElement('div');
+    info.className = 'reviewer-info';
 
     const avatar = document.createElement('div');
     avatar.className = 'avatar';
-    avatar.textContent = initials;
+    avatar.textContent = getInitials(name);
 
-    const meta = document.createElement('div');
-    meta.className = 'reviewer-meta';
+    const author = document.createElement('span');
+    author.className = 'reviewer-name';
+    author.textContent = name;
 
-    const title = document.createElement('h3');
-    title.textContent = name;
+    info.append(avatar, author);
 
     const stars = document.createElement('div');
     stars.className = 'star-rating';
-    stars.setAttribute('aria-label', `${rating} out of 5 stars`);
     for (let i = 1; i <= 5; i++) {
       const star = document.createElement('span');
       star.className = i <= rating ? 'star filled' : 'star empty';
@@ -126,14 +162,8 @@ function displayReviews(reviews) {
       stars.appendChild(star);
     }
 
-    meta.append(title, stars);
-    header.append(avatar, meta);
-
-    const body = document.createElement('p');
-    body.className = 'review-text';
-    body.textContent = text;
-
-    card.append(header, body);
+    footer.append(info, stars);
+    card.append(body, footer);
     container.appendChild(card);
   });
 }
@@ -144,21 +174,18 @@ function getInitials(name) {
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
 
-function setupFilters() {
-  const buttons = document.querySelectorAll('.filter-btn');
-  buttons.forEach(btn => {
+function setupControls() {
+  document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      buttons.forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-
-      const filter = btn.dataset.rating;
-      if (filter === 'all') {
-        displayReviews(allReviews);
-      } else if (filter === '3') {
-        displayReviews(allReviews.filter(r => parseInt(r['Rating'], 10) <= 3));
-      } else {
-        displayReviews(allReviews.filter(r => parseInt(r['Rating'], 10) === parseInt(filter, 10)));
-      }
+      activeRatingFilter = btn.dataset.rating;
+      applyFilters();
     });
+  });
+
+  document.getElementById('search-input').addEventListener('input', e => {
+    searchQuery = e.target.value.trim().toLowerCase();
+    applyFilters();
   });
 }

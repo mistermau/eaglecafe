@@ -109,7 +109,7 @@ function renderSpotlight(reviews) {
     }, 6000);
   }
 }
-}
+
 
 function applyFilters() {
   const filtered = allReviews.filter(review => {

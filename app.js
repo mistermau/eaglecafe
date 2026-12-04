@@ -86,14 +86,29 @@ function updateStats(reviews) {
 }
 
 function renderSpotlight(reviews) {
-  const featured = reviews.find(r => parseInt(r['Rating'], 10) === 5 && (r['Review Text'] || '').length > 20);
-  if (!featured) return;
+  const fiveStarReviews = reviews.filter(
+    r => parseInt(r['Rating'], 10) === 5 && (r['Review Text'] || '').trim().length > 20
+  );
+  if (fiveStarReviews.length === 0) return;
 
-  const name = featured['Name']?.trim() || 'Cafe Guest';
-  document.getElementById('spotlight-quote').textContent = `“${featured['Review Text'].trim()}”`;
-  document.getElementById('spotlight-name').textContent = name;
-  document.getElementById('spotlight-avatar').textContent = getInitials(name);
+  let index = 0;
+  const showReview = (item) => {
+    const name = item['Name']?.trim() || 'Cafe Guest';
+    document.getElementById('spotlight-quote').textContent = `“${item['Review Text'].trim()}”`;
+    document.getElementById('spotlight-name').textContent = name;
+    document.getElementById('spotlight-avatar').textContent = getInitials(name);
+  };
+
+  showReview(fiveStarReviews[0]);
   document.getElementById('spotlight-section').classList.remove('hidden');
+
+  if (fiveStarReviews.length > 1) {
+    setInterval(() => {
+      index = (index + 1) % fiveStarReviews.length;
+      showReview(fiveStarReviews[index]);
+    }, 6000);
+  }
+}
 }
 
 function applyFilters() {

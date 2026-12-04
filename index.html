@@ -1,45 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Eagle Cafe | Washington Technology Magnet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=2">
+</head>
 <body>
 
   <header class="hero">
-    <div class="container">
-      <span class="badge">Washington Technology Magnet</span>
-      <h1>The Eagle Cafe</h1>
-      <p>Student-run, community-focused. Sip great drinks, support real-world job training, and see what our guests are saying.</p>
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <div class="pill-badge">
+        <span class="pulse-dot"></span>
+        Student-Run Roastery &amp; Cafe • Washington Tech
+      </div>
+      <h1>Crafted by Students.<br><span class="accent-italic">Loved by the Community.</span></h1>
+      <p class="hero-sub">Real-world hospitality, fresh espresso, and snacks served daily at Washington Technology Magnet.</p>
+      
+      <div class="hero-stats">
+        <div class="stat-pill">
+          <span class="stat-num" id="avg-rating">—</span>
+          <span class="stat-text">Average Rating</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-num" id="total-reviews">—</span>
+          <span class="stat-text">Verified Reviews</span>
+        </div>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <section class="about-card">
-      <div class="about-text">
-        <h2>About Our Cafe</h2>
-        <p>Operated entirely by students at Washington Technology Magnet, The Eagle Cafe provides hands-on hospitality, culinary, and business training while serving fresh drinks and snacks to staff and guests.</p>
-      </div>
-      <div class="stats-box" id="stats-box">
-        <div class="stat">
-          <span class="stat-value" id="avg-rating">—</span>
-          <span class="stat-label">Average Rating</span>
-        </div>
-        <div class="stat-divider"></div>
-        <div class="stat">
-          <span class="stat-value" id="total-reviews">—</span>
-          <span class="stat-label">Total Reviews</span>
+    <!-- Featured 5-Star Spotlight -->
+    <section id="spotlight-section" class="spotlight-wrapper hidden">
+      <div class="spotlight-card">
+        <div class="spotlight-tag">★ Featured Guest Review</div>
+        <blockquote id="spotlight-quote"></blockquote>
+        <div class="spotlight-author">
+          <div class="avatar avatar-gold" id="spotlight-avatar"></div>
+          <div>
+            <div class="author-name" id="spotlight-name"></div>
+            <div class="author-stars">★★★★★</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="reviews-section">
-      <div class="controls-bar">
-        <h2>Customer Reviews</h2>
-        <div class="filter-group" id="filter-buttons">
-          <button class="filter-btn active" data-rating="all">All</button>
-          <button class="filter-btn" data-rating="5">5 ★</button>
-          <button class="filter-btn" data-rating="4">4 ★</button>
-          <button class="filter-btn" data-rating="3">3 ★ & below</button>
+    <!-- Controls & Search -->
+    <section class="feed-section">
+      <div class="toolbar">
+        <div class="toolbar-title">
+          <h2>Guestbook &amp; Reviews</h2>
+          <p>Live feedback pulled straight from our cafe counter</p>
+        </div>
+
+        <div class="toolbar-actions">
+          <input type="search" id="search-input" class="search-box" placeholder="Search drinks, snacks, names...">
+          <div class="filter-pills" id="filter-buttons">
+            <button class="filter-btn active" data-rating="all">All</button>
+            <button class="filter-btn" data-rating="5">5 ★</button>
+            <button class="filter-btn" data-rating="4">4 ★</button>
+            <button class="filter-btn" data-rating="3">≤ 3 ★</button>
+          </div>
         </div>
       </div>
 
       <div id="reviews-container" class="reviews-grid">
-        <!-- Loading skeletons -->
         <div class="review-card skeleton"></div>
         <div class="review-card skeleton"></div>
         <div class="review-card skeleton"></div>
@@ -48,9 +78,12 @@
   </main>
 
   <footer>
-    <p>The Eagle Cafe • Washington Technology Magnet School</p>
+    <div class="container footer-inner">
+      <span><strong>The Eagle Cafe</strong> • Washington Technology Magnet</span>
+      <span>Empowering students through real-world business &amp; hospitality</span>
+    </div>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>

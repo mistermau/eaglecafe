@@ -92,24 +92,40 @@ function renderSpotlight(reviews) {
   if (fiveStarReviews.length === 0) return;
 
   let index = 0;
-  const showReview = (item) => {
+  const showReview = (item, animate = true) => {
+    const quoteEl = document.getElementById('spotlight-quote');
+    const authorEl = document.querySelector('.spotlight-author');
     const name = item['Name']?.trim() || 'Cafe Guest';
-    document.getElementById('spotlight-quote').textContent = `“${item['Review Text'].trim()}”`;
-    document.getElementById('spotlight-name').textContent = name;
-    document.getElementById('spotlight-avatar').textContent = getInitials(name);
+
+    if (!animate) {
+      quoteEl.textContent = `“${item['Review Text'].trim()}”`;
+      document.getElementById('spotlight-name').textContent = name;
+      document.getElementById('spotlight-avatar').textContent = getInitials(name);
+      return;
+    }
+
+    quoteEl.classList.add('fading');
+    authorEl.classList.add('fading');
+
+    setTimeout(() => {
+      quoteEl.textContent = `“${item['Review Text'].trim()}”`;
+      document.getElementById('spotlight-name').textContent = name;
+      document.getElementById('spotlight-avatar').textContent = getInitials(name);
+      quoteEl.classList.remove('fading');
+      authorEl.classList.remove('fading');
+    }, 350);
   };
 
-  showReview(fiveStarReviews[0]);
+  showReview(fiveStarReviews[0], false);
   document.getElementById('spotlight-section').classList.remove('hidden');
 
   if (fiveStarReviews.length > 1) {
     setInterval(() => {
       index = (index + 1) % fiveStarReviews.length;
-      showReview(fiveStarReviews[index]);
+      showReview(fiveStarReviews[index], true);
     }, 6000);
   }
 }
-
 
 function applyFilters() {
   const filtered = allReviews.filter(review => {

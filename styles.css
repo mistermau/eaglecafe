@@ -34,6 +34,62 @@ body {
   padding: 0 24px;
 }
 
+/* Sticky Top Navigation & CTA Buttons */
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(15, 12, 10, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 14px 0;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand-name {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 1.45rem;
+  color: #fff;
+  letter-spacing: 0.01em;
+}
+
+.btn-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--amber);
+  color: #0f0c0a;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 999px;
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.35);
+  transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-cta:hover {
+  background: #fbbf24;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(245, 158, 11, 0.5);
+}
+
+.btn-nav {
+  padding: 8px 18px;
+  font-size: 0.85rem;
+}
+
+.hero-actions {
+  margin-bottom: 32px;
+}
+
+.btn-hero {
+  padding: 14px 30px;
+  font-size: 1rem;
+}
 /* Hero Banner with Coffee Photography */
 .hero {
   position: relative;

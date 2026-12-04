@@ -348,4 +348,136 @@ body {
 }
 
 .filter-btn.active {
-  background: var
+  background: var(--amber);
+  color: #0f0c0a;
+  border-color: var(--amber);
+}
+
+/* Glassmorphism Review Cards */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.review-card {
+  background: var(--glass);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 24px;
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.review-card:hover {
+  transform: translateY(-4px);
+  background: var(--glass-hover);
+  border-color: var(--border);
+}
+
+.review-text {
+  color: #ece6df;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  white-space: pre-line;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.reviewer-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(245, 158, 11, 0.15);
+  border: 1px solid var(--border);
+  color: #fbbf24;
+  font-weight: 700;
+  font-size: 0.82rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.avatar-gold {
+  background: var(--amber);
+  color: #0f0c0a;
+}
+
+.reviewer-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.star-rating {
+  display: flex;
+  gap: 2px;
+  font-size: 0.95rem;
+}
+
+.star.filled {
+  color: var(--amber);
+  text-shadow: 0 0 8px rgba(245, 158, 11, 0.4);
+}
+
+.star.empty {
+  color: #3a332e;
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 56px 20px;
+  background: var(--glass);
+  border-radius: 16px;
+  border: 1px dashed var(--border-subtle);
+  color: var(--text-muted);
+}
+
+/* Skeleton Loader */
+.skeleton {
+  height: 170px;
+  background: linear-gradient(90deg, #171310 25%, #221c18 50%, #171310 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+footer {
+  border-top: 1px solid var(--border-subtle);
+  padding: 28px 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.footer-inner strong {
+  color: var(--cream);
+}
